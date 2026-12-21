@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision L3 SE</title>
+<meta name="claude:search" content="Fiche de révision pour l'examen de programmation mobile Android (Kotlin, XML Views), développement web JavaScript et architecture IoT. On y rejoue le cycle de vie d'une activité, on relit les notions clés et les codes types, puis on s'entraîne sur un QCM interactif corrigé. Mise en page sobre façon dossier de cours, pierre, noir et rouge brique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5c5750,#a39d94);--pan:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3531);--acc:light-dark(#c8371e,#f0644a);--ok:light-dark(#1d6b3a,#5fcf8a);--code:light-dark(#f4f2ee,#1b1917)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:6px 0;max-width:70ch}
+.lede{color:var(--mut);font-size:17px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{color:var(--bg);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;white-space:nowrap;flex:none}
+nav a:hover,nav a:focus-visible{background:var(--acc);color:#fff;outline:none}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:18px}
+.pan h3{margin-top:0}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+pre code{background:none;padding:0}
+.cw{position:relative}
+.cp{position:absolute;top:6px;right:6px;font:600 13px "Schibsted Grotesk",sans-serif;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:32px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--pan)}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:700}
+.k{color:var(--acc);font-weight:700}
+.trap{border-left:4px solid var(--acc);background:var(--pan);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+button{font:inherit}
+/* hero */
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lc{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.lc svg{width:100%;height:auto;display:block}
+.lc .st rect{fill:var(--code);stroke:var(--line);stroke-width:1.5;transition:fill .25s}
+.lc .st text{fill:var(--ink);font:700 15px "Schibsted Grotesk",sans-serif}
+.lc .st.on rect{fill:var(--acc);stroke:var(--acc)}
+.lc .st.on text{fill:#fff}
+.lc .ar{stroke:var(--mut);stroke-width:2;fill:none}
+.lc .lb{fill:var(--mut);font:13px "Schibsted Grotesk",sans-serif}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:40px;align-items:center}
+.seq span{background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font:600 14px ui-monospace,Consolas,monospace}
+.seq i{color:var(--mut);font-style:normal}
+.why{color:var(--mut);margin-top:8px;min-height:3em}
+/* layers */
+.layers{display:grid;gap:6px}
+.layer{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:8px;color:#fff}
+.layer b{font-size:16px}
+@media(max-width:560px){.layer{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.steps div{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:10px 12px;flex:1 1 140px}
+.steps small{display:block;color:var(--mut)}
+/* quiz */
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+select{font:16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:8px 10px;border-radius:8px;border:2px solid var(--ink);background:var(--pan);color:var(--ink)}
+.score{font-size:clamp(28px,4vw,40px);font-weight:800}
+.score small{font-size:15px;color:var(--mut);font-weight:600}
+.q{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.q .t{font-weight:700;margin-bottom:8px}
+.q .tag{font-size:13px;color:var(--mut);font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:var(--code);color:var(--ink);border:2px solid transparent;border-radius:8px;padding:10px 12px;margin:6px 0;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--line)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--pan))}
+.opt.bad{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--pan))}
+.exp{display:none;margin-top:8px;color:var(--mut)}
+.q.done .exp{display:block}
+details{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+footer{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in hero">
+<div>
+<h1>Révision examen : mobile, web et IoT</h1>
+<p class="lede">Programmation mobile Android (Kotlin + XML), JavaScript et architecture IoT, à partir du chapitre 1, des TP1–TP2, de la fiche Kotlin, du TD3/TP4 JS, du cours IoT et des sujets 2021-22, 2024-25 et 2025-26.</p>
+<p><b>Méthode :</b> relis chaque section, puis fais le <a href="#quiz">QCM</a> jusqu'à 90 % sans erreur. Les encadrés rouges signalent les pièges fréquents.</p>
+</div>
+<div class="lc" aria-label="Simulateur du cycle de vie d'une activité">
+<b>Cycle de vie d'une activité : choisis un scénario</b>
+<div class="chips" id="scen"></div>
+<svg viewBox="0 0 640 250" id="lcsvg" role="img" aria-label="Diagramme onCreate, onStart, onResume, onPause, onStop, onDestroy, onRestart"></svg>
+<div class="seq" id="seq"></div>
+<p class="why" id="why"></p>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#examens">Sujets d'examen</a>
+<a href="#archi">Architecture Android</a>
+<a href="#res">Ressources &amp; R</a>
+<a href="#act">Activités</a>
+<a href="#ui">Vues &amp; layouts</a>
+<a href="#kotlin">Kotlin</a>
+<a href="#codes">Codes types</a>
+<a href="#imc">IMC</a>
+<a href="#html">HTML/CSS</a>
+<a href="#js">JavaScript</a>
+<a href="#iot">IoT</a>
+<a href="#quiz">QCM</a>
+</nav>
+
+<section class="band" id="examens">
+<div class="in" id="examsec">
+<h2>Ce que les sujets des années passées demandent</h2>
+<p class="lede">Module « Architecture IoT et Développement Web et Mobile », enseignante Syrine Belguith. Le DS dure 1 h et l'examen 1 h 30, documents non autorisés. Il y a toujours trois blocs : IoT, Web (HTML/CSS/JS) et Mobile.</p>
+<div class="tw" style="margin-top:14px"><table class="stack">
+<thead><tr><th>Sujet</th><th>IoT</th><th>Web</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td><b>DS 2021-22</b> (1 h)</td><td>— (malgré le titre)</td><td>QCM (W3C, langage de script, attribut/valeur) ; <b>formulaire Inscription</b> (text, email, number, select size=1, Envoyer/Effacer, champs obligatoires) + <code>affiche()</code> avec <code>document.write</code></td><td>/8 : <b>SignUpActivity en Java, interface créée par code</b> (LinearLayout vertical + horizontaux, <code>addView</code>), Annuler vide les champs, Snackbar si champ vide</td></tr>
+<tr><td><b>Examen 2021-22</b> (1 h 30)</td><td>QCM : attributs d'un objet connecté ; définition de l'IdO</td><td>QCM (HTML5, tableaux PHP) ; /7 : <b>formulaire de connexion</b> en POST + script PHP (vide ? tout numérique ?)</td><td>QCM (findViewById, classe R) ; /7 : <b>login par code Java</b> : Toast, login = password, Intent + <code>putExtra</code> vers HomeActivity</td></tr>
+<tr><td><b>DS 2024-25</b> (1 h)</td><td>—</td><td>Page HTML (h1, citation, hr, image-lien) ; tableau avec <code>caption</code>, <code>rowspan</code>, <code>colspan</code> ; CSS (classe <code>.entoure</code>, <code>h1 b</code>) ; <b>IMC en JS</b> : alert puis champ</td><td>—</td></tr>
+<tr><td><b>Examen 2024-25</b> (1 h 30)</td><td>/6 : définition + 3 couches ; qui fait le lien physique/numérique ; smart home</td><td>/4 : HTML + CSS d'une page (fond jaune, titre italique souligné centré Arial 16pt, br, marge 10px)</td><td>/10 : <b>appli IMC</b> à 2 activités : Activity, héritage, setContentView, signature onClick, findViewById dans onCreate, créer une 2e activité</td></tr>
+<tr><td><b>DS 2025-26</b> (1 h)</td><td>IoT et ses composants ; rôle de la passerelle ; IoT dans le transport</td><td>HTML + CSS : fond gris, Arial, titres italique/souligné/gras, marge 20px, image-lien, note alignée à droite 0.8em, liste ordonnée</td><td>—</td></tr>
+<tr><td><b>Examen 2025-26</b> (1 h 30)</td><td>Montrer l'IoT dans un domaine : exemple + composants</td><td>QCM HTML/CSS/JS ; formulaire de candidature à styler en CSS ; <b>IMC en JS</b> : alert puis champ</td><td>QCM Android (Manifest, drawable, onCreate, setOnClickListener, ressources)</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:16px">
+<div class="pan"><h3>Tombe à coup sûr</h3><ul>
+<li><b>Un formulaire HTML à écrire d'après une capture</b> : les 6 sujets (form, fieldset, input text/email/number/password, select, submit/reset, required).</li>
+<li><b>Une fonction JS qui lit des champs</b> (<code>getElementById(...).value</code>) puis affiche (alert, champ, <code>document.write</code>) : IMC 3 fois, inscription 1 fois.</li>
+<li><b>Une activité Android en Java</b> qui lit des EditText, contrôle les valeurs vides, affiche un Toast/Snackbar et lance une autre activité par Intent : 3 sujets sur 6.</li>
+<li><b>Définir l'IoT et ses composants</b>, avec un exemple d'application (maison, transport…).</li></ul></div>
+<div class="pan"><h3>Souvent</h3><ul>
+<li>Rôle de la passerelle ; capteur / actionneur.</li>
+<li>Activity : définition, héritage (<code>AppCompatActivity</code>), <code>setContentView</code>, Manifest.</li>
+<li>QCM sur id/classe CSS, <code>getElementById</code>, <code>innerHTML</code>, attributs de formulaire.</li>
+<li>Interface <b>créée par code</b> (2021-22) : <code>new LinearLayout(this)</code>, <code>setOrientation</code>, <code>addView</code>, puis <code>setContentView(layout)</code>.</li></ul></div>
+<div class="pan"><h3>Préparé mais pas encore tombé</h3><ul>
+<li>Cycle de vie détaillé, rotation, Bundle.</li>
+<li>Intents avec <code>putExtra</code> : <b>indispensable pour l'IMC à 2 activités</b>.</li>
+<li>Architectures D2D/D2G/D2C/Edge et les 6 critères.</li></ul></div>
+</div>
+<div class="trap"><b>Attention :</b> toutes les parties Android d'examen (2021-22 et 2024-25) sont <b>en Java</b>, alors que les TP sont en Kotlin. Sache écrire les deux : la solution IMC est donnée en Java et en Kotlin, et les codes des sujets 2021-22 sont dans « Codes types ». La compilation « 2023-24 » ne contient pas de sujet de ce module : ses pages IoT/web/mobile sont le DS 2021-22.</div>
+</div>
+</section>
+
+<section class="band" id="imc" style="background:var(--ink);color:var(--bg)">
+<div class="in">
+<h2>L'exercice IMC, résolu dans les deux versions</h2>
+<p>IMC = poids / (taille × taille), poids en kg, taille en mètres. Exemple : 60 / 1,5² = 26,67. Le JS est tombé en DS 2024-25 et à l'examen 2025-26, la version Android à l'examen 2024-25.</p>
+<div id="imccodes" style="color:var(--ink)"></div>
+<div class="grid" style="margin-top:14px;color:var(--ink)">
+<div class="pan"><h3>Réponses de cours (examen 2024-25)</h3><ul>
+<li><b>Activité</b> : composant qui représente <b>un écran</b> avec son interface ; elle hérite d'<code>Activity</code>, en pratique d'<code>AppCompatActivity</code>.</li>
+<li><b>Activité / application</b> : une application est un ensemble de composants (plusieurs activités, services…) déclarés dans un même Manifest ; l'activité n'est qu'un écran.</li>
+<li>Associer l'interface : <code>setContentView(R.layout.activity_source);</code></li>
+<li>Signature (attribut <code>android:onClick="calculerImc"</code>) : <code>public void calculerImc(View v)</code>.</li>
+<li>Initialisations dans <b>onCreate</b> : appelée une fois à la création, juste après <code>setContentView</code> (avant, les vues n'existent pas).</li></ul></div>
+<div class="pan"><h3>Créer une 2e activité : les étapes</h3><ul>
+<li>Créer la classe <code>ActivityDestination</code> qui hérite d'<code>AppCompatActivity</code> (File → New → Activity → Empty Views Activity).</li>
+<li>Créer son layout <code>activity_destination.xml</code> avec le TextView <code>resultat_txt</code>.</li>
+<li>Dans <code>onCreate</code> : <code>setContentView(R.layout.activity_destination)</code>.</li>
+<li><b>Déclarer</b> l'activité dans <code>AndroidManifest.xml</code>.</li>
+<li>La lancer depuis la source avec un <b>Intent explicite</b> + <code>putExtra</code>, puis <code>startActivity</code>.</li></ul></div>
+<div class="pan"><h3>Interprétation de l'IMC (OMS)</h3><div class="tw"><table>
+<tr><th>IMC</th><th>Statut</th></tr>
+<tr><td>&lt; 18,5</td><td>Maigreur</td></tr>
+<tr><td>18,5 – 25</td><td>Poids normal</td></tr>
+<tr><td>25 – 30</td><td>Surpoids</td></tr>
+<tr><td>≥ 30</td><td>Obésité</td></tr></table></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="archi" style="background:var(--pan)">
+<div class="in">
+<h2>Architecture Android : 5 couches, du matériel aux applis</h2>
+<p>Android = OS <b>open source</b> basé sur le <b>noyau Linux</b>, racheté par Google en 2005, licence <b>Apache</b>. C'est à la fois un environnement de développement (API/SDK) et un environnement d'exécution. Deux fondements : le langage Java/Kotlin et le SDK (exemples, doc, API, émulateur).</p>
+<div class="layers" style="margin-top:14px">
+<div class="layer" style="background:#3d3a36"><b>Applications</b><span>Contacts, navigateur, calendrier, e-mails, appareil photo + applis tierces</span></div>
+<div class="layer" style="background:#5a4a42"><b>Framework applicatif</b><span>Bibliothèques Java qui appellent le C/C++ : <b>Activity Manager</b>, View System, Window Manager, Content Providers, téléphonie, capteurs</span></div>
+<div class="layer" style="background:#7a3b2c"><b>Bibliothèques</b><span>Natives C/C++ : <b>SQLite</b>, <b>WebKit</b>, graphiques, multimédia</span></div>
+<div class="layer" style="background:#a2341f"><b>Android Runtime</b><span>Bibliothèques Java de base + machine virtuelle <b>Dalvik</b> puis <b>ART</b></span></div>
+<div class="layer" style="background:#c8371e"><b>Noyau Linux</b><span>Pont matériel / logiciel : processus, mémoire, sécurité, droits, <b>pilotes</b> (caméra, Wi-Fi, écran)</span></div>
+</div>
+<h3>Dalvik (jusqu'à Android 4.4 KitKat) contre ART (depuis Android 5 Lollipop)</h3>
+<div class="steps">
+<div><b>.java / .kt</b><small>code source</small></div>
+<div><b>.class</b><small>bytecode Java (compilation)</small></div>
+<div><b>.dex</b><small>bytecode Dalvik (outil dx)</small></div>
+<div><b>Dalvik : JIT</b><small>traduit à la volée à chaque exécution</small></div>
+<div><b>ART : AOT</b><small>dex2oat compile en code machine <b>ELF</b> à l'installation</small></div>
+</div>
+<p>Le fichier <b>.apk</b> contient le code compilé et les ressources. Dalvik est optimisée pour les systèmes embarqués (mémoire, batterie).</p>
+<div class="trap"><b>Piège :</b> ART utilise toujours les fichiers <code>.dex</code> ; ce qui change, c'est le moment de la compilation (installation, AOT) et la sortie (ELF).</div>
+</div>
+</section>
+
+<section class="band" id="res">
+<div class="in">
+<h2>Ressources : tout dans res/, accès par la classe R</h2>
+<div class="grid">
+<div class="pan"><h3>Structure du projet</h3><ul>
+<li><b>manifests/AndroidManifest.xml</b> : carte d'identité. Déclare les <b>activités</b>, le point d'entrée (<code>MAIN</code> + <code>LAUNCHER</code>) et les <b>permissions</b>.</li>
+<li><b>java/</b> (ou kotlin) : code source (<code>MainActivity.kt</code>).</li>
+<li><b>res/</b> : ressources (textes, images, layouts).</li>
+<li><b>Gradle Scripts</b> : configuration du build (<code>build.gradle</code>).</li></ul></div>
+<div class="pan"><h3>Dossiers de res/</h3><div class="tw"><table>
+<tr><th>Dossier</th><th>Contenu</th></tr>
+<tr><td>drawable</td><td>images, formes XML, icône perso</td></tr>
+<tr><td>mipmap</td><td>icône de l'application</td></tr>
+<tr><td>layout</td><td>écrans XML</td></tr>
+<tr><td>values</td><td>strings.xml, colors.xml, dimens.xml, themes</td></tr>
+<tr><td>menu</td><td>menus</td></tr></table></div></div>
+<div class="pan"><h3>Référencer une ressource</h3>
+<div class="tw"><table>
+<tr><th>Ressource</th><th>XML</th><th>Kotlin</th></tr>
+<tr><td>texte</td><td><code>@string/app_name</code></td><td><code>R.string.app_name</code></td></tr>
+<tr><td>couleur</td><td><code>@color/rouge</code></td><td><code>R.color.rouge</code></td></tr>
+<tr><td>dimension</td><td><code>@dimen/mydimen</code></td><td><code>R.dimen.mydimen</code></td></tr>
+<tr><td>layout</td><td><code>@layout/activity_main</code></td><td><code>R.layout.activity_main</code></td></tr>
+<tr><td>vue</td><td><code>@+id/btnLogin</code></td><td><code>R.id.btnLogin</code></td></tr></table></div>
+<p><code>R</code> est <b>générée automatiquement</b> : chaque ressource y a un <b>entier unique</b> (identifiant), pas le texte lui-même. Pour obtenir le texte : <code>getString(R.string.msg)</code>.</p></div>
+</div>
+<h3>Qualificateurs : le nom du dossier s'adapte à l'appareil</h3>
+<div class="steps">
+<div><b>layout</b><small>type</small></div><div><b>-fr-rBE</b><small>langue + région</small></div><div><b>-port / -land</b><small>orientation</small></div><div><b>-mdpi … -xhdpi</b><small>densité</small></div><div><b>-v25</b><small>version Android</small></div>
+</div>
+<p>Exemples : textes arabes → <code>values-ar/strings.xml</code> ; textes français → <code>values-fr/strings.xml</code> ; layout paysage → <code>layout-land/</code> ; icône haute densité → <code>mipmap-xhdpi/</code>. Si la ressource exacte manque, Android se rabat sur la version par défaut.</p>
+<div class="trap"><b>Pourquoi strings.xml ?</b> Faciliter la <b>traduction</b> et la <b>maintenance</b> (pas la taille de l'APK ni la vitesse). <b>dimens.xml</b> contient marges et tailles de texte (en <code>sp</code> pour le texte, <code>dp</code> pour le reste).</div>
+</div>
+</section>
+
+<section class="band" id="act" style="background:var(--pan)">
+<div class="in">
+<h2>Activités : un écran, une pile, un cycle de vie</h2>
+<div class="grid">
+<div class="pan" style="background:var(--bg)"><h3>Définitions</h3><ul>
+<li><b>Activity</b> = une interface graphique représentant <b>un écran</b>.</li>
+<li><b>Pile d'activités</b> (back stack) : <b>LIFO</b>. La nouvelle activité passe au-dessus.</li>
+<li><b>Retour</b> : l'activité du dessus est <b>terminée et retirée</b> de la pile (onPause → onStop → onDestroy) ; celle du dessous réapparaît.</li>
+<li>Les callbacks sont appelés <b>par Android</b>, pas par le développeur.</li></ul></div>
+<div class="pan" style="background:var(--bg)"><h3>Rôle de chaque callback</h3><div class="tw"><table>
+<tr><th>Méthode</th><th>Quand</th></tr>
+<tr><td class="k">onCreate</td><td>création (1re fois) : <code>setContentView</code>, findViewById, listeners</td></tr>
+<tr><td class="k">onStart</td><td>juste avant d'être visible</td></tr>
+<tr><td class="k">onResume</td><td>premier plan, interactive</td></tr>
+<tr><td class="k">onPause</td><td>quitte temporairement (appel entrant, fenêtre translucide)</td></tr>
+<tr><td class="k">onStop</td><td>n'est plus visible (Home, autre activité)</td></tr>
+<tr><td class="k">onDestroy</td><td>détruite (Retour, finish(), rotation)</td></tr>
+<tr><td class="k">onRestart</td><td>une activité arrêtée redémarre (avant onStart)</td></tr></table></div></div>
+</div>
+<h3>Rotation : l'activité est détruite puis recréée</h3>
+<p>Les vues <b>ayant un id</b> (ex. texte d'un EditText) sont restaurées automatiquement ; les <b>variables du code</b> (ex. <code>score</code>) sont perdues. On les sauve dans le <code>Bundle</code> :</p>
+<div class="cw"><pre><code>override fun onSaveInstanceState(outState: Bundle) {
+    outState.putInt("Score", score)
+    super.onSaveInstanceState(outState)
+}
+override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+    super.onRestoreInstanceState(savedInstanceState)
+    score = savedInstanceState.getInt("Score")
+}
+// ou dans onCreate : score = savedInstanceState?.getInt("Score") ?: 0</code></pre></div>
+</div>
+</section>
+
+<section class="band" id="ui">
+<div class="in">
+<h2>Vues, layouts, listeners et Intents</h2>
+<div class="grid">
+<div class="pan"><h3>View et ViewGroup</h3><ul>
+<li><b>View</b> : tout élément visible (TextView, EditText, Button, ImageView, RadioButton…).</li>
+<li>Récupérer une vue : <code>findViewById&lt;Button&gt;(R.id.btn)</code>, <b>après</b> <code>setContentView</code>.</li>
+<li>Changer un texte : <code>tv.text = "…"</code> (= <code>setText()</code>). Lire : <code>et.text.toString()</code>.</li>
+<li>Visibilité : <code>View.VISIBLE</code>, <code>View.INVISIBLE</code> (garde la place), <code>View.GONE</code> (libère la place).</li>
+<li>Message bref : <code>Toast.makeText(this, "…", Toast.LENGTH_SHORT).show()</code> (ne pas oublier <code>.show()</code>).</li></ul></div>
+<div class="pan"><h3>Layouts</h3><ul>
+<li><b>LinearLayout</b> : en ligne, <code>orientation</code> horizontal ou vertical.</li>
+<li><b>RelativeLayout</b> : position <b>par rapport</b> aux autres vues ou au parent.</li>
+<li><b>ConstraintLayout</b> : placement flexible par <b>contraintes</b> reliant une vue à une autre vue ou au parent.</li>
+<li><b>FrameLayout</b> : vues empilées ; <b>GridLayout</b> : grille.</li>
+<li>Attributs TP1 : <code>match_parent</code>, <code>wrap_content</code>, <code>gravity</code>, <code>padding</code>, <code>layout_marginTop</code>, <code>hint</code>, <code>inputType="textPassword"</code>, <code>backgroundTint</code>.</li></ul></div>
+<div class="pan"><h3>Listeners</h3>
+<p>Un <b>listener</b> est un objet (ou lambda) qui <b>écoute un événement</b> sur une vue et exécute du code quand il se produit.</p><ul>
+<li><code>setOnClickListener { }</code> : clic sur un bouton.</li>
+<li><code>setOnCheckedChangeListener { group, checkedId -&gt; }</code> : changement de RadioButton dans un RadioGroup (ou CheckBox / Switch).</li>
+<li><code>setOnLongClickListener</code>, <code>addTextChangedListener</code> (saisie dans un EditText), <code>setOnItemClickListener</code> (liste).</li></ul></div>
+<div class="pan"><h3>Intents</h3>
+<p>Un <b>Intent</b> est un <b>message</b> entre composants Android (activité, service, broadcast).</p><ul>
+<li><b>Explicite</b> : on connaît la classe cible → <code>Intent(this, Cible::class.java)</code>.</li>
+<li><b>Implicite</b> : on décrit une action (<code>ACTION_VIEW</code>, <code>ACTION_DIAL</code>…), Android choisit l'appli.</li>
+<li><b>Broadcast</b> : diffusé à plusieurs récepteurs. « Persistant » <b>n'est pas</b> un type d'Intent.</li>
+<li>Données : <code>putExtra("clé", v)</code> puis <code>intent.getStringExtra("clé")</code>.</li>
+<li>Toute activité doit être déclarée dans le <b>Manifest</b>.</li></ul></div>
+</div>
+<h3>ViewBinding : les 4 étapes (question de cours classique)</h3>
+<div class="steps">
+<div><b>1. Activer</b><small><code>buildFeatures { viewBinding = true }</code> dans build.gradle (Module: app)</small></div>
+<div><b>2. Sync Now</b><small>synchroniser Gradle, la classe ActivityMainBinding est générée</small></div>
+<div><b>3. Déclarer + gonfler</b><small><code>binding = ActivityMainBinding.inflate(layoutInflater)</code> puis <code>setContentView(binding.root)</code></small></div>
+<div><b>4. Utiliser</b><small><code>binding.btnLogin</code> au lieu de findViewById</small></div>
+</div>
+<p>Avantages : pas de cast, sûreté vis-à-vis du null et du type, moins de code. Le nom de la classe vient du layout : <code>activity_main.xml</code> → <code>ActivityMainBinding</code>.</p>
+</div>
+</section>
+
+<section class="band" id="kotlin" style="background:var(--pan)">
+<div class="in">
+<h2>Kotlin : l'essentiel de la fiche syntaxe</h2>
+<div class="grid">
+<div class="pan" style="background:var(--bg)"><h3>Variables et types</h3><ul>
+<li><code>val</code> : non réaffectable (à privilégier). <code>var</code> : modifiable.</li>
+<li>Types : Int, Long, Double, Float, Boolean, Char, String. Inférence : <code>var m = 14.5</code> → Double.</li>
+<li>Gabarits : <code>"Bonjour $nom"</code>, <code>"${age + 2}"</code>. Pas de <code>;</code>.</li>
+<li>Fonction : <code>fun addition(a: Int, b: Int): Int { return a + b }</code> ; <code>Unit</code> = void.</li>
+<li>Expression : <code>fun carre(n: Int): Int = n * n</code>.</li></ul></div>
+<div class="pan" style="background:var(--bg)"><h3>Contrôle</h3><ul>
+<li><code>when (x) { 1 -&gt; … ; else -&gt; … }</code> remplace switch.</li>
+<li><code>for (i in 1..5)</code> inclut 5 ; <code>0 until 5</code> exclut 5.</li>
+<li><code>listOf()</code> lecture seule ; <code>mutableListOf()</code> : add, remove, <code>l[0] = 13</code>. Indices à partir de 0.</li>
+<li>Classe : <code>class Etudiant(val nom: String, var note: Double)</code>, objet créé <b>sans new</b>.</li></ul></div>
+<div class="pan" style="background:var(--bg)"><h3>Nullabilité</h3><ul>
+<li><code>String</code> ne peut pas être null ; <code>String?</code> oui.</li>
+<li><code>t?.length</code> : accès sûr ; <code>t ?: "défaut"</code> : Elvis.</li>
+<li><code>!!</code> force et peut lever une <b>NullPointerException</b>.</li>
+<li><code>"12a".toIntOrNull()</code> → null au lieu d'un crash (<code>toInt()</code> lève NumberFormatException).</li></ul></div>
+</div>
+<div class="trap"><b>Erreurs fréquentes :</b> <code>=</code> au lieu de <code>==</code> ; oublier <code>.toString()</code> sur un Editable ; lire une vue avant <code>setContentView</code> ; un <code>R.id</code> qui ne correspond pas au XML ; oublier <code>.show()</code> sur un Toast ; <code>toInt()</code> sur une saisie vide.</div>
+</div>
+</section>
+
+<section class="band" id="codes">
+<div class="in">
+<h2>Codes types à savoir écrire de mémoire</h2>
+<p>Ce sont les TP1, TP2 et l'exercice du RadioGroup ; les sujets demandent souvent de compléter ou corriger ce genre de code.</p>
+<div id="codelist"></div>
+</div>
+</section>
+
+<section class="band" id="html">
+<div class="in">
+<h2>HTML et CSS : reproduire une page d'après une capture</h2>
+<p>Exercice présent dans chaque sujet. Méthode : 1) repère titre d'onglet, titres, paragraphes, listes, tableau, image-lien ; 2) écris le HTML avec des <code>id</code>/<code>class</code> ; 3) traduis chaque consigne en une règle CSS.</p>
+<div class="grid">
+<div class="pan"><h3>Balises à connaître</h3><ul>
+<li><code>&lt;title&gt;</code> dans <code>&lt;head&gt;</code> : titre affiché par le navigateur (onglet).</li>
+<li>Titre important : <code>&lt;h1&gt;</code> ; saut de ligne <code>&lt;br&gt;</code> ; ligne horizontale <code>&lt;hr&gt;</code>.</li>
+<li>Citation : <code>&lt;blockquote&gt;</code> ou <code>&lt;q&gt;</code>, auteur en <code>&lt;cite&gt;</code> / <code>&lt;em&gt;</code>.</li>
+<li>Image-lien : <code>&lt;a href="https://www.uvt.rnu.tn"&gt;&lt;img src="logo_um.jpg" alt="logo"&gt;&lt;/a&gt;</code>.</li>
+<li>Listes : <code>&lt;ol&gt;</code> numérotée, <code>&lt;ul&gt;</code> à puces, <code>&lt;li&gt;</code>.</li>
+<li>Formulaire : <code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> (regrouper des champs), <code>&lt;label for&gt;</code>, <code>&lt;input type="text|number|date|radio"&gt;</code>, <code>&lt;textarea&gt;</code>.</li>
+<li>Attributs : <code>required</code> (obligatoire), <code>pattern</code> (regex), <code>placeholder</code>, <code>readonly</code>.</li>
+<li>Lier un CSS : <code>&lt;link rel="stylesheet" href="ex1.css"&gt;</code>.</li></ul></div>
+<div class="pan"><h3>Sélecteurs et propriétés</h3><ul>
+<li><code>p</code> (balise), <code>#monId</code> (id unique), <code>.entoure</code> (classe), <code>h1 b</code> (un <code>b</code> <b>dans</b> un h1).</li>
+<li>Fond : <code>background-color</code> ; texte : <code>color</code>.</li>
+<li>Police : <code>font-family: Arial, sans-serif</code> ; <code>font-size: 1.6em</code> / <code>16pt</code> ; <code>font-weight: bold</code> ; <code>font-style: italic</code>.</li>
+<li>Souligné : <code>text-decoration: underline</code> ; alignement : <code>text-align: center | right</code>.</li>
+<li>Marge à gauche : <code>margin-left: 20px</code> ; bordure : <code>border: 1px solid black</code>.</li>
+<li>Taille : <code>width: 125px; height: 40px</code>. « Deux fois plus grand » : <code>font-size: 2em</code>.</li></ul></div>
+<div class="pan"><h3>Tableau avec fusion</h3>
+<div class="cw"><button class="cp" type="button">Copier</button><pre><code>&lt;table border="1"&gt;
+  &lt;caption&gt;Notes des étudiants&lt;/caption&gt;
+  &lt;tr&gt;&lt;th rowspan="2"&gt;Nom&lt;/th&gt;
+      &lt;th colspan="3"&gt;Informatique&lt;/th&gt;
+      &lt;th colspan="3"&gt;Mathématique&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th&gt;Examen&lt;/th&gt;&lt;th&gt;DS&lt;/th&gt;&lt;th&gt;Moyenne&lt;/th&gt;
+      &lt;th&gt;Examen&lt;/th&gt;&lt;th&gt;DS&lt;/th&gt;&lt;th&gt;Moyenne&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Flen X&lt;/td&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;13&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;
+      &lt;td&gt;15&lt;/td&gt;&lt;td&gt;17&lt;/td&gt;&lt;td&gt;14&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div>
+<p><code>rowspan</code> fusionne verticalement, <code>colspan</code> horizontalement.</p></div>
+</div>
+<div id="htmlcodes"></div>
+</div>
+</section>
+
+<section class="band" id="js" style="background:var(--pan)">
+<div class="in">
+<h2>JavaScript : DOM, saisies et calculs</h2>
+<div class="grid">
+<div class="pan" style="background:var(--bg)"><h3>Boîtes de dialogue</h3><ul>
+<li><code>prompt("Question")</code> renvoie une <b>chaîne</b> (ou <code>null</code> si Annuler).</li>
+<li><code>alert(msg)</code> affiche ; <code>confirm(msg)</code> renvoie true/false.</li>
+<li><code>"5" + "3"</code> = <code>"53"</code> ! Convertir : <code>parseInt(a)</code>, <code>parseFloat(a)</code>, <code>Number(a)</code>.</li>
+<li><code>isNaN(x)</code> pour vérifier une saisie numérique.</li></ul></div>
+<div class="pan" style="background:var(--bg)"><h3>DOM</h3><ul>
+<li><code>document.getElementById('id')</code>.</li>
+<li><code>.value</code> : contenu d'un <code>input</code> ; <code>.innerHTML</code> : contenu d'un <code>p</code>, <code>div</code>, <code>h1</code>.</li>
+<li><code>el.style.color = "red"</code> change le style.</li>
+<li>Événement : <code>&lt;button onclick="f()"&gt;</code> ou <code>btn.addEventListener("click", f)</code>.</li>
+<li>Script externe : <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code> en fin de body.</li></ul></div>
+<div class="pan" style="background:var(--bg)"><h3>Dates</h3><ul>
+<li><code>new Date(input.value)</code> puis <code>.getTime()</code> → millisecondes depuis 1970.</li>
+<li>Différence en jours : <code>(d2 - d1) / (1000*60*60*24)</code>.</li>
+<li><code>&lt;input type="number" readonly&gt;</code> : lecture seule, on écrit via <code>.value</code>.</li></ul></div>
+</div>
+<div id="jscodes"></div>
+</div>
+</section>
+
+<section class="band" id="iot">
+<div class="in">
+<h2>Architecture IoT : il n'existe pas une architecture unique</h2>
+<div class="grid">
+<div class="pan"><h3>Du simple objet à l'IoE</h3>
+<div class="steps"><div><b>Objet</b></div><div><b>+ calcul</b><small>= objet intelligent</small></div><div><b>+ réseau</b><small>= objet connecté</small></div></div>
+<ul><li>Objet intelligent : <b>mesure, analyse, agit</b> (frigo : capteurs → analyse → bip/notification).</li>
+<li><b>Capteur</b> : monde physique → numérique (mesure, numérise). <b>Actionneur</b> : numérique → physique (ordre, action).</li>
+<li><b>IoT</b> = extension d'Internet aux objets et lieux du monde physique (objets → réseau → services).</li></ul></div>
+<div class="pan"><h3>M2M ⊂ IoT ⊂ IoE</h3>
+<svg viewBox="0 0 320 150" role="img" aria-label="Trois ensembles emboîtés : M2M dans IoT dans IoE" style="width:100%;height:auto">
+<rect x="4" y="4" width="312" height="142" rx="12" fill="color-mix(in srgb,var(--acc) 12%,transparent)" stroke="var(--acc)"/>
+<text x="16" y="26" fill="var(--ink)" font-weight="800">IoE</text>
+<rect x="34" y="36" width="252" height="100" rx="10" fill="color-mix(in srgb,var(--acc) 22%,transparent)" stroke="var(--acc)"/>
+<text x="46" y="58" fill="var(--ink)" font-weight="800">IoT</text>
+<rect x="64" y="68" width="192" height="56" rx="8" fill="var(--acc)"/>
+<text x="160" y="102" fill="#fff" font-weight="800" text-anchor="middle">M2M</text></svg>
+<ul><li><b>M2M</b> : machines qui échangent automatiquement, sans humain.</li>
+<li><b>IoT</b> : M2M + Internet/IP, plateformes, applications, analyse.</li>
+<li><b>IoE</b> : IoT + <b>personnes, données, processus</b>.</li></ul></div>
+<div class="pan"><h3>Les 4 composants d'une solution</h3>
+<div class="steps"><div><b>Nœud</b><small>capteur + µC + actionneur</small></div><div><b>Réseau</b></div><div><b>Passerelle</b></div><div><b>Cloud</b><small>plateforme + application</small></div></div>
+<ul><li>Le <b>microcontrôleur</b> lit, décide, commande.</li>
+<li>La <b>passerelle</b> relie des objets non IP à Internet : connecte, <b>convertit les protocoles</b>, agrège, prétraite.</li>
+<li><b>Edge</b> : traitement près de la source. Données : objet → services ; commandes : application → actionneur. Prévoir le mode déconnecté.</li></ul></div>
+</div>
+<h3>Cinq architectures de communication</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Architecture</th><th>Chemin</th><th>Atouts</th><th>Limites</th></tr></thead>
+<tbody>
+<tr><td><b>D2D</b></td><td>objet → objet</td><td>réaction locale, peu de cloud</td><td>gestion distribuée, portée limitée</td></tr>
+<tr><td><b>D2G</b></td><td>objets → passerelle</td><td>agrège, filtre, traduit</td><td>une panne de passerelle touche plusieurs objets</td></tr>
+<tr><td><b>D2C</b></td><td>objet → Internet → cloud</td><td>pas de passerelle</td><td>énergie, sécurité, grande échelle</td></tr>
+<tr><td><b>Gateway-to-Cloud</b></td><td>objets → passerelle → Internet → cloud</td><td>réseaux hétérogènes, autonomie partielle</td><td>passerelle = point critique</td></tr>
+<tr><td><b>Edge-centric</b></td><td>objet → edge → cloud → appli</td><td>faible latence, marche hors ligne</td><td>matériel edge à gérer ; le cloud reste pour l'historique et l'analyse globale</td></tr>
+</tbody></table></div>
+<h3>Six critères pour choisir</h3>
+<div class="steps"><div><b>Latence</b><small>délai de réaction</small></div><div><b>Énergie</b><small>autonomie de l'objet</small></div><div><b>Débit</b><small>volume de données</small></div><div><b>Disponibilité</b><small>si la connexion tombe</small></div><div><b>Sécurité</b><small>identité, commandes</small></div><div><b>Grande échelle</b><small>10 ou 10 000 objets</small></div></div>
+<h3>Cas du cours : comment répondre</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Cas</th><th>Nœud</th><th>Choix raisonnable</th><th>Critère décisif</th></tr></thead>
+<tbody>
+<tr><td>Agriculture (irrigation)</td><td>capteur d'humidité → µC (seuil ?) → radio → électrovanne</td><td>Gateway-to-Cloud ou Edge</td><td>énergie, grande surface, autonomie si le réseau tombe</td></tr>
+<tr><td>Transport (parking)</td><td>capteur de présence par place → passerelle</td><td>Gateway-to-Cloud</td><td>grande échelle, plusieurs réseaux</td></tr>
+<tr><td>Maison (éclairage, alarme)</td><td>détecteur, interrupteur, sirène</td><td>D2D / Edge (box locale)</td><td>latence, disponibilité sans Internet</td></tr>
+<tr><td>Santé (bracelet cardiaque)</td><td>capteur cardiaque → smartphone (BLE) → cloud</td><td>D2G (téléphone = passerelle) puis cloud</td><td>énergie du bracelet, sécurité des données</td></tr>
+</tbody></table></div>
+<p style="color:var(--mut);font-size:14px">Ces choix sont des réponses argumentées, pas un corrigé officiel : à l'examen, l'important est de justifier par les critères.</p>
+<div class="trap"><b>Mini-quiz du cours :</b> « Un objet intelligent est forcément connecté » → <b>faux</b> (calcul sans réseau). « Le M2M fait partie de l'IoT » → <b>vrai</b>. « Un capteur agit sur le monde physique » → <b>faux</b>, c'est l'actionneur. « L'IoE inclut les personnes » → <b>vrai</b>.</div>
+</div>
+</section>
+
+<section class="band" id="quiz" style="background:var(--ink);color:var(--bg)">
+<div class="in">
+<h2>QCM d'entraînement</h2>
+<p style="max-width:70ch">Questions du QCM de cours, du quiz du chapitre 1, du cours IoT et des sujets d'examen. Clique une réponse : la correction s'affiche. Ta progression reste dans ce navigateur.</p>
+<div class="qbar">
+<label for="qf" style="font-weight:700">Thème</label>
+<select id="qf"><option value="all">Tous</option><option value="android">Android</option><option value="kotlin">Kotlin</option><option value="web">Web / JS</option><option value="iot">IoT</option><option value="exam">Issus des examens</option></select>
+<button class="btn" id="qmiss">Revoir mes erreurs</button>
+<button class="btn alt" id="qreset" style="color:var(--bg);border-color:var(--bg)">Recommencer</button>
+<div class="score" id="qscore" aria-live="polite"></div>
+</div>
+<div id="qlist" style="color:var(--ink)"></div>
+</div>
+</section>
+
+<footer class="band"><div class="in">Préparé à partir de tes supports de cours (Chapitre 1 Mobile, TP1, TP2, fiche Kotlin, QCM+exercices, IoT 2026, TD3 JS, TP4 Web) et des compilations d'examens 2021-22, 2023-24, 2024-25 et 2025-26. Aucun corrigé officiel n'existe : les solutions sont proposées.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- lifecycle simulator ---------- */
+const N={create:[70,50],start:[230,50],resume:[390,50],pause:[390,170],stop:[230,170],destroy:[70,170],restart:[550,110]};
+const lab={create:'onCreate',start:'onStart',resume:'onResume',pause:'onPause',stop:'onStop',destroy:'onDestroy',restart:'onRestart'};
+const S=[
+{n:'Lancement',s:['create','start','resume'],w:"L'activité est créée, devient visible puis interactive."},
+{n:'Retour',s:['pause','stop','destroy'],w:"Retour termine l'activité et la retire de la pile (LIFO)."},
+{n:'Home puis retour',s:['pause','stop','…','restart','start','resume'],w:"Home : l'activité est arrêtée mais reste en mémoire ; au retour, onRestart puis onStart et onResume."},
+{n:'Fenêtre translucide',s:['pause','…','resume'],w:"Encore partiellement visible : seulement onPause, puis onResume quand la fenêtre disparaît."},
+{n:'Appel entrant',s:['pause','…','resume'],w:"L'utilisateur quitte temporairement l'activité : onPause (QCM Q20)."},
+{n:'Rotation',s:['pause','stop','destroy','create','start','resume'],w:"L'activité est détruite puis recréée : les variables non sauvées dans le Bundle sont perdues."},
+{n:'Nouvelle activité',s:['pause','stop'],w:"A lance B par Intent : A passe en pause puis s'arrête ; elle reste dans la pile sous B."}];
+const svg=document.getElementById('lcsvg');
+const W=130,H=44;
+const arrow=(a,b)=>{const[x1,y1]=N[a],[x2,y2]=N[b];return `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#m)"/>`;};
+let g=`<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>`;
+const edge=(x1,y1,x2,y2)=>`<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#m)"/>`;
+g+=edge(135,50,163,50)+edge(295,50,323,50)+edge(390,72,390,146)+edge(323,170,297,170)+edge(165,170,137,170)+edge(295,160,483,120)+edge(550,88,298,58);
+g+=`<text class="lb" x="400" y="115">perd le focus</text><text class="lb" x="330" y="96">revient</text>`;
+g+=Object.keys(N).map(k=>{const[x,y]=N[k];return `<g class="st" id="st-${k}"><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="8"/><text x="${x}" y="${y+5}" text-anchor="middle">${lab[k]}</text></g>`}).join('');
+svg.innerHTML=g;
+const chips=document.getElementById('scen'),seq=document.getElementById('seq'),why=document.getElementById('why');
+chips.innerHTML=S.map((s,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${esc(s.n)}</button>`).join('');
+let timer=[];
+const show=i=>{timer.forEach(clearTimeout);timer=[];
+ chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
+ svg.querySelectorAll('.st').forEach(e=>e.classList.remove('on'));
+ const s=S[i];why.textContent=s.w;
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ seq.innerHTML='';
+ s.s.forEach((k,j)=>{const f=()=>{svg.querySelectorAll('.st').forEach(e=>e.classList.remove('on'));
+   if(k==='…'){seq.insertAdjacentHTML('beforeend','<i>…</i>');return}
+   document.getElementById('st-'+k).classList.add('on');
+   seq.insertAdjacentHTML('beforeend',`<span>${lab[k]}</span>`)};
+  red?f():timer.push(setTimeout(f,j*520))});
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(+b.dataset.i)});
+show(2);
+
+/* ---------- code samples ---------- */
+const CODES=[
+{t:"Authentification (TP1) : login correct si mot de passe = \"pw\" + login",c:`class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val etUsername = findViewById<EditText>(R.id.etUsername)
+        val etPassword = findViewById<EditText>(R.id.etPassword)
+        val btnLogin = findViewById<Button>(R.id.btnLogin)
+
+        btnLogin.setOnClickListener {
+            val username = etUsername.text.toString()
+            val password = etPassword.text.toString()
+            if (password == "pw" + username) {
+                Toast.makeText(this, getString(R.string.msg_success), Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, WelcomeActivity::class.java))
+            } else {
+                Toast.makeText(this, getString(R.string.msg_error), Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}`},
+{t:"Date et heure (TP1) : affichage au lancement et bouton de mise à jour",c:`val dateTextView = findViewById<TextView>(R.id.tvDate)
+val updateButton = findViewById<Button>(R.id.btnUpdate)
+dateTextView.text = Date().toString()          // au chargement
+updateButton.setOnClickListener {
+    dateTextView.text = Date().toString()      // au clic
+}`},
+{t:"ViewBinding (TP1 partie 7)",c:`// build.gradle (Module: app)
+android {
+    buildFeatures { viewBinding = true }
+}
+
+// MainActivity.kt
+private lateinit var binding: ActivityMainBinding
+
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    binding = ActivityMainBinding.inflate(layoutInflater)
+    setContentView(binding.root)
+    binding.btnLogin.setOnClickListener {
+        Toast.makeText(this, "Connexion réussie !", Toast.LENGTH_SHORT).show()
+    }
+}`},
+{t:"Navigation par Intent explicite avec données (TP2 partie 1, fiche §14)",c:`binding.btnCalcul.setOnClickListener {
+    startActivity(Intent(this, ComputeActivity::class.java))
+}
+binding.btnConversion.setOnClickListener {
+    val intent = Intent(this, CurrencyActivity::class.java)
+    intent.putExtra("EXTRA_NOM", "Amine")
+    startActivity(intent)
+}
+// dans l'activité cible :
+val nom = intent.getStringExtra("EXTRA_NOM")
+tvMessage.text = "Bonjour \${nom ?: "étudiant"}"`},
+{t:"ComputeActivity (TP2) : Sum / Square avec validation",c:`fun updateVisibility() {
+    binding.etValue2.visibility =
+        if (binding.radioSum.isChecked) View.VISIBLE else View.GONE
+}
+updateVisibility()                                   // état initial
+binding.radioGroup.setOnCheckedChangeListener { _, _ -> updateVisibility() }
+
+binding.btnCalculate.setOnClickListener {
+    val v1 = binding.etValue1.text.toString().toIntOrNull()
+    if (v1 == null) {
+        Toast.makeText(this, "Saisir une valeur valide", Toast.LENGTH_SHORT).show()
+        return@setOnClickListener
+    }
+    if (binding.radioSum.isChecked) {
+        val v2 = binding.etValue2.text.toString().toIntOrNull()
+        if (v2 == null) {
+            Toast.makeText(this, "Saisir la valeur 2", Toast.LENGTH_SHORT).show()
+            return@setOnClickListener
+        }
+        binding.tvResult.text = "Résultat : \${v1 + v2}"
+    } else {
+        binding.tvResult.text = "Résultat : \${v1 * v1}"
+    }
+}`},
+{t:"CurrencyActivity (TP2) : DT ↔ € au taux 3,40",c:`val taux = 3.40
+fun convertir(versEuro: Boolean) {
+    val montant = binding.etMontant.text.toString().toDoubleOrNull()
+    if (montant == null) {
+        Toast.makeText(this, "Champ vide ou invalide", Toast.LENGTH_SHORT).show()
+        return
+    }
+    if (versEuro) {
+        binding.tvResultat.text = String.format("%.2f DT = %.2f €", montant, montant / taux)
+    } else {
+        binding.tvResultat.text = String.format("%.2f € = %.2f DT", montant, montant * taux)
+    }
+    // bouton actif plus foncé, l'autre grisé
+    binding.btnDtEuro.setBackgroundColor(if (versEuro) Color.parseColor("#0288D1") else Color.GRAY)
+    binding.btnEuroDt.setBackgroundColor(if (versEuro) Color.GRAY else Color.parseColor("#0288D1"))
+}
+binding.btnDtEuro.setOnClickListener { convertir(true) }
+binding.btnEuroDt.setOnClickListener { convertir(false) }`},
+{t:"RadioGroup + Toast (exercice 1 du QCM)",c:`val radioGroup = findViewById<RadioGroup>(R.id.radioGroup)
+radioGroup.setOnCheckedChangeListener { group, checkedId ->
+    val radioButton = findViewById<RadioButton>(checkedId)
+    Toast.makeText(this, "Choix : \${radioButton.text}", Toast.LENGTH_SHORT).show()
+}`},
+{t:"Ressources du TP1 (strings, colors, dimens) et Manifest",c:`<\!-- res/values/strings.xml -->
+<resources>
+    <string name="app_name">TP1</string>
+    <string name="hint_username">Nom d'utilisateur</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="msg_success">Connexion réussie</string>
+</resources>
+<\!-- res/values/colors.xml -->
+<color name="mycolor">#FF5722</color>
+<\!-- res/values/dimensions.xml -->
+<dimen name="mydimen">40sp</dimen>
+
+<\!-- layout : utilisation -->
+<TextView android:id="@+id/mytextview"
+    android:text="@string/mytext"
+    android:textColor="@color/mycolor"
+    android:textSize="@dimen/mydimen" />
+
+<\!-- AndroidManifest.xml : point d'entrée -->
+<activity android:name=".MainActivity" android:exported="true">
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+    </intent-filter>
+</activity>
+<activity android:name=".WelcomeActivity"/>`}];
+const JSC=[
+{t:"TD3 : nom et âge, somme de deux entiers",c:`var nom = prompt("Donner votre nom:");
+var age = prompt("Donner votre âge:");
+alert(nom + ',' + age);
+
+var a = prompt("Donner un entier:");
+var b = prompt("Donner un entier:");
+alert("La somme = " + (parseInt(a) + parseInt(b)));`},
+{t:"TD3 : calculatrice (innerHTML ou input readonly)",c:`function calculer() {
+  var n1 = parseFloat(document.getElementById('n1').value);
+  var n2 = parseFloat(document.getElementById('n2').value);
+  var op = document.getElementById('op').value;
+  var resultat;
+  if (op === "+") resultat = n1 + n2;
+  else if (op === "-") resultat = n1 - n2;
+  else if (op === "*") resultat = n1 * n2;
+  else if (op === "/") resultat = n2 !== 0 ? n1 / n2 : "division par zéro";
+  document.getElementById('result').innerHTML = "Résultat : " + resultat; // <p id="result">
+  // ou : document.getElementById('result').value = resultat;             // <input readonly>
+}`},
+{t:"TP4 ex. 1 : Texte1 / Texte2 / change couleur",c:`<h1 id="titre">Qui est In</h1>
+<button onclick="texte2()">Texte2</button>
+<button onclick="texte1()">Texte1</button>
+<button onclick="couleur()">change couleur</button>
+<script>
+function texte1() { document.getElementById("titre").innerHTML = "Qui est In"; }
+function texte2() { document.getElementById("titre").innerHTML = "Qui est Out"; }
+function couleur() { document.getElementById("titre").style.color = "red"; }
+<\/script>`},
+{t:"TP4 ex. 3 : nombre de jours entre deux dates",c:`<input type="date" id="d1"> <input type="date" id="d2">
+<input type="number" id="nb" readonly>
+<button onclick="jours()">Calculer</button>
+<script>
+function jours() {
+  var t1 = new Date(document.getElementById("d1").value).getTime(); // ms
+  var t2 = new Date(document.getElementById("d2").value).getTime();
+  alert("Différence : " + (t2 - t1) + " ms");
+  document.getElementById("nb").value = (t2 - t1) / (1000 * 60 * 60 * 24);
+}
+<\/script>`},
+{t:"TP4 ex. 4 : moyenne annuelle et mention",c:`function calculer() {
+  var cin = document.getElementById("cin").value.trim();
+  var nom = document.getElementById("nom").value.trim();
+  var prenom = document.getElementById("prenom").value.trim();
+  if (cin === "" || nom === "" || prenom === "") {
+    alert("Veuillez remplir tous les champs"); return;
+  }
+  var somme = 0;
+  for (var i = 1; i <= 3; i++) {
+    var m;
+    do {
+      m = parseFloat(prompt("Monsieur : " + prenom + " " + nom + " Cin : " + cin +
+                            "\\nSaisir la moyenne du " + i + " trimestre :", "00.00"));
+    } while (isNaN(m) || m < 0 || m > 20);
+    somme += m;
+  }
+  var ma = somme / 3, mention;
+  if (ma < 10) mention = "C'est peu !";
+  else if (ma < 12) mention = "Passable";
+  else if (ma < 14) mention = "Assez bien";
+  else if (ma < 16) mention = "Bien";
+  else mention = "Excellent";
+  alert("Votre moyenne annuelle est :" + ma.toFixed(2) + " et votre mention est :'" + mention + "'");
+}`}];
+const EXA=[
+{t:"Examen 2021-22 (Java) : MainActivity créée par code, LinearLayout + Toast + Intent",c:`public class MainActivity extends AppCompatActivity {
+    private TextView lab_login, lab_pwd;
+    private EditText txt_login, txt_pwd;
+    private Button demarrer;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        this.setTitle("Examen Dev. Mobile : Sign Up");
+        LinearLayout monVerticalLinearLayout = new LinearLayout(this);
+        monVerticalLinearLayout.setOrientation(LinearLayout.VERTICAL);
+
+        lab_login = new TextView(this);   lab_login.setText("Login :");    lab_login.setTextSize(28);
+        txt_login = new EditText(this);   txt_login.setTextSize(28);
+        lab_pwd = new TextView(this);     lab_pwd.setText("Password :");   lab_pwd.setTextSize(28);
+        txt_pwd = new EditText(this);     txt_pwd.setTextSize(28);
+        demarrer = new Button(this);
+        demarrer.setText("Démarrer");
+        demarrer.setBackgroundColor(Color.GREEN);
+        demarrer.setTextSize(28);
+
+        monVerticalLinearLayout.addView(lab_login);
+        monVerticalLinearLayout.addView(txt_login);
+        monVerticalLinearLayout.addView(lab_pwd);
+        monVerticalLinearLayout.addView(txt_pwd);
+        monVerticalLinearLayout.addView(demarrer);
+
+        demarrer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String login_valeur = txt_login.getText().toString();
+                String password_valeur = txt_pwd.getText().toString();
+                if (login_valeur.trim().equals("") || password_valeur.trim().equals(""))
+                    Toast.makeText(getApplicationContext(),
+                        "Valeurs de Login et/ou Password sont invalides", Toast.LENGTH_LONG).show();
+                else if (!login_valeur.equals(password_valeur))
+                    Toast.makeText(getApplicationContext(),
+                        "Echec d'Authentification", Toast.LENGTH_LONG).show();
+                else {
+                    Toast.makeText(getApplicationContext(),
+                        "Authentification réussite...L'application vous redirigera vers l'Accueil...",
+                        Toast.LENGTH_LONG).show();
+                    Intent intent = new Intent(MainActivity.this, HomeActivity.class);
+                    intent.putExtra("login", login_valeur);
+                    startActivity(intent);
+                }
+            }
+        });
+        setContentView(monVerticalLinearLayout);   // oublié dans le gabarit du sujet
+    }
+}
+// HomeActivity (non demandée) : getIntent().getStringExtra("login")`},
+{t:"DS 2021-22 (Java) : SignUpActivity, layouts imbriqués + Snackbar",c:`public class SignUpActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        this.setTitle("DS Prog.Mobile : Sign Up");
+        LinearLayout monVerticalLinearLayout = new LinearLayout(this);
+        monVerticalLinearLayout.setOrientation(LinearLayout.VERTICAL);
+
+        // une ligne = un LinearLayout horizontal (TextView + EditText)
+        TextView lab_matricule = new TextView(this);
+        lab_matricule.setText("Matricule : ");
+        EditText txt_matricule = new EditText(this);
+        LinearLayout h1 = new LinearLayout(this);
+        h1.setOrientation(LinearLayout.HORIZONTAL);
+        h1.addView(lab_matricule);
+        h1.addView(txt_matricule);
+        // même chose pour nom (h2), prénom (h3), email (h4)
+        TextView lab_nom = new TextView(this);    lab_nom.setText("Nom : ");
+        EditText txt_nom = new EditText(this);
+        LinearLayout h2 = new LinearLayout(this); h2.setOrientation(LinearLayout.HORIZONTAL);
+        h2.addView(lab_nom); h2.addView(txt_nom);
+        TextView lab_prenom = new TextView(this); lab_prenom.setText("Prénom : ");
+        EditText txt_prenom = new EditText(this);
+        LinearLayout h3 = new LinearLayout(this); h3.setOrientation(LinearLayout.HORIZONTAL);
+        h3.addView(lab_prenom); h3.addView(txt_prenom);
+        TextView lab_email = new TextView(this);  lab_email.setText("Email : ");
+        EditText txt_email = new EditText(this);
+        LinearLayout h4 = new LinearLayout(this); h4.setOrientation(LinearLayout.HORIZONTAL);
+        h4.addView(lab_email); h4.addView(txt_email);
+
+        Button enregistrer = new Button(this);
+        enregistrer.setText("Enregistrer");
+        enregistrer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String m = txt_matricule.getText().toString().trim();
+                String n = txt_nom.getText().toString().trim();
+                String p = txt_prenom.getText().toString().trim();
+                String e = txt_email.getText().toString().trim();
+                if (m.isEmpty() || n.isEmpty() || p.isEmpty() || e.isEmpty())
+                    Snackbar.make(view, "Vérifier vos valeurs saisies!", Snackbar.LENGTH_LONG)
+                            .setAction("Action", null).show();
+                else
+                    Snackbar.make(view, "Compte crée avec succès", Snackbar.LENGTH_LONG)
+                            .setAction("Action", null).show();
+            }
+        });
+        Button annuler = new Button(this);
+        annuler.setText("Annuler");
+        annuler.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txt_matricule.setText(""); txt_nom.setText("");
+                txt_prenom.setText("");    txt_email.setText("");
+            }
+        });
+        LinearLayout h5 = new LinearLayout(this);
+        h5.setOrientation(LinearLayout.HORIZONTAL);
+        h5.addView(enregistrer);
+        h5.addView(annuler);
+
+        monVerticalLinearLayout.addView(h1);
+        monVerticalLinearLayout.addView(h2);
+        monVerticalLinearLayout.addView(h3);
+        monVerticalLinearLayout.addView(h4);
+        monVerticalLinearLayout.addView(h5);
+        setContentView(monVerticalLinearLayout);
+    }
+}`}];
+const IMC=[
+{t:"JS, version 1 : calculImc() non paramétrée, résultat en alert",c:`<h1>Calcul de l'Indice de Masse Corporelle (IMC)</h1>
+<form>
+  <fieldset>
+    <legend>IMC</legend>
+    <label for="poids">Poids (en kg) :</label>
+    <input type="number" id="poids" step="0.1" required><br>
+    <label for="taille">Taille (en mètres) :</label>
+    <input type="number" id="taille" step="0.01" required>
+    <button type="button" onclick="calculImc()">Calculer l'IMC</button>
+  </fieldset>
+</form>
+<script>
+function calculImc() {
+  var poids = parseFloat(document.getElementById("poids").value);
+  var taille = parseFloat(document.getElementById("taille").value);
+  if (isNaN(poids) || isNaN(taille) || taille <= 0) {
+    alert("Saisir un poids et une taille valides");
+    return;
+  }
+  var imc = poids / (taille * taille);
+  alert("Votre IMC est : " + imc.toFixed(2));
+}
+<\/script>`},
+{t:"JS, version 2 : même fonction, résultat dans un nouveau champ de la page",c:`<label for="resultat">Votre IMC est :</label>
+<input type="text" id="resultat" readonly>
+
+<script>
+function calculImc() {
+  var poids = parseFloat(document.getElementById("poids").value);
+  var taille = parseFloat(document.getElementById("taille").value);
+  var imc = poids / (taille * taille);
+  document.getElementById("resultat").value = imc.toFixed(2);
+  // ou, avec <p id="resultat"></p> :
+  // document.getElementById("resultat").innerHTML = "Votre IMC est : " + imc.toFixed(2);
+}
+<\/script>`},
+{t:"Android en Java (comme dans l'examen 2024-25) : ActivitySource",c:`public class ActivitySource extends AppCompatActivity {
+    private EditText nomTxt, poidsTxt, tailleTxt;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_source);          // associer l'interface
+        nomTxt = (EditText) findViewById(R.id.nom_txt);
+        poidsTxt = (EditText) findViewById(R.id.poids_txt);
+        tailleTxt = (EditText) findViewById(R.id.taille_txt);
+    }
+
+    // layout : <Button android:id="@+id/calculer_bn" android:onClick="calculerImc" .../>
+    public void calculerImc(View v) {
+        String nom = nomTxt.getText().toString();
+        double poids = Double.parseDouble(poidsTxt.getText().toString());
+        double taille = Double.parseDouble(tailleTxt.getText().toString());
+        double imc = poids / (taille * taille);
+
+        Intent intent = new Intent(this, ActivityDestination.class);
+        intent.putExtra("nom", nom);
+        intent.putExtra("imc", imc);
+        startActivity(intent);
+    }
+}`},
+{t:"Android en Java : ActivityDestination + Manifest",c:`public class ActivityDestination extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_destination);
+        TextView resultatTxt = findViewById(R.id.resultat_txt);
+
+        String nom = getIntent().getStringExtra("nom");
+        double imc = getIntent().getDoubleExtra("imc", 0);
+        String statut;
+        if (imc < 18.5) statut = "maigreur";
+        else if (imc < 25) statut = "poids normal";
+        else if (imc < 30) statut = "surpoids";
+        else statut = "obésité";
+        resultatTxt.setText(nom + ", votre IMC est " + String.format("%.2f", imc) + " : " + statut);
+    }
+}
+
+<\!-- AndroidManifest.xml -->
+<activity android:name=".ActivityDestination" />`},
+{t:"Android en Kotlin : la même application",c:`class ActivitySource : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_source)
+        val nomTxt = findViewById<EditText>(R.id.nom_txt)
+        val poidsTxt = findViewById<EditText>(R.id.poids_txt)
+        val tailleTxt = findViewById<EditText>(R.id.taille_txt)
+
+        findViewById<Button>(R.id.calculer_bn).setOnClickListener {
+            val poids = poidsTxt.text.toString().toDoubleOrNull()
+            val taille = tailleTxt.text.toString().toDoubleOrNull()
+            if (poids == null || taille == null || taille <= 0) {
+                Toast.makeText(this, "Saisie invalide", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val intent = Intent(this, ActivityDestination::class.java)
+            intent.putExtra("nom", nomTxt.text.toString())
+            intent.putExtra("imc", poids / (taille * taille))
+            startActivity(intent)
+        }
+    }
+}
+
+class ActivityDestination : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_destination)
+        val nom = intent.getStringExtra("nom") ?: ""
+        val imc = intent.getDoubleExtra("imc", 0.0)
+        val statut = when {
+            imc < 18.5 -> "maigreur"
+            imc < 25 -> "poids normal"
+            imc < 30 -> "surpoids"
+            else -> "obésité"
+        }
+        findViewById<TextView>(R.id.resultat_txt).text =
+            "$nom, votre IMC est \${"%.2f".format(imc)} : $statut"
+    }
+}`}];
+const HTMLC=[
+{t:"DS 2025-26 : Partie No. 1 / 2 / 3 (fond gris, Arial, image-lien UVT)",c:`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice HTML/CSS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="p1">Partie No. 1</h1>
+  <h3>Chapitre1</h3>
+  <p class="simple">Texte Simple</p>
+
+  <h2 class="p2">Partie No. 2</h2>
+  <p>Voici une image illustrative. Cliquez dessus pour visiter le site de l'université</p>
+  <p class="centre"><a href="https://www.uvt.rnu.tn"><img src="logo_um.jpg" alt="UVT"></a></p>
+  <p>Ceci est un texte avec une <span class="entoure">partie encadrée</span> importante.</p>
+
+  <h2 class="p2"><i>Partie No. 3</i></h2>
+  <ol><li>HTML</li><li>CSS</li><li>JavaScript</li></ol>
+
+  <p class="note">Note : exercice HTML/CSS</p>
+</body>
+</html>
+
+/* style.css */
+body { background-color: gray; font-family: Arial, sans-serif; }
+.p1 { font-style: italic; text-decoration: underline; text-align: center; font-size: 1.6em; }
+.simple { margin-left: 20px; }
+.p2 { font-weight: bold; text-align: center; font-size: 1.5em; }
+.centre { text-align: center; }
+.entoure { border: 1px solid white; }
+.note { text-align: right; font-size: 0.8em; }`},
+{t:"Examen 2024-25 : Chapitre No. 1 (fond jaune)",c:`<!DOCTYPE html>
+<html>
+<head>
+  <title>Application</title>
+  <style>
+    body { background-color: yellow; }
+    h1 { font-style: italic; text-decoration: underline; text-align: center;
+         font-family: Arial; font-size: 16pt; }
+    .normal { margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Chapitre<br>No. 1</h1>
+  <p class="normal">Texte Normal</p>
+</body>
+</html>`},
+{t:"DS 2024-25 : citation, ligne, image-lien, puis classe entoure et h1 b",c:`<!DOCTYPE html>
+<html>
+<head>
+  <title>Ma première page</title>
+  <style>
+    .rouge { color: red; font-style: italic; font-size: 2em; }  /* deux fois plus grand */
+    h1 b { background-color: yellow; }      /* "gras" jaune seulement dans un h1 */
+    .entoure { border: 1px solid black; }
+  </style>
+</head>
+<body>
+  <h1>Ma<br>page</h1>
+  <blockquote>« Notre pouvoir ne réside pas dans notre capacité à refaire le monde,
+    mais dans notre habileté à nous recréer nous-même. » <em>(Mahatma Gandhi)</em></blockquote>
+  <hr>
+  <p>Le logo suivant est un lien vers ISIM de Monastir :</p>
+  <a href="http://www.isimm.rnu.tn/public/"><img src="logo.jpg" alt="ISIMM"></a>
+
+  <h1>Titre important <span class="rouge">Italique rouge</span> et <b>gras</b></h1>
+  <p>Voici un paragraphe avec une <span class="entoure">partie entourée</span>,
+     le reste continue normalement.</p>
+</body>
+</html>`},
+{t:"Examen 2025-26 : ex1.css du formulaire de candidature",c:`body { background-color: aliceblue; }
+#titre-principal { text-align: center; color: green; }
+form { color: black; background-color: white; }
+#div-boutons button { width: 125px; height: 40px; color: red; font-weight: bold; }`},
+{t:"DS 2021-22 : Inscription.html, champs obligatoires et affiche() avec document.write",c:`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SE 3 - Prog. Web - D.S.1 - Ex. 2</title>
+  <script>
+    function affiche() {
+      var mat = document.getElementById("matricule").value;
+      var nom = document.getElementById("nom").value;
+      var adr = document.getElementById("adresse").value;
+      var mail = document.getElementById("mail").value;
+      var tel = document.getElementById("tel").value;
+      var dip = document.getElementById("diplome").value;
+      if (mat == "" || nom == "" || adr == "" || mail == "" || tel == "") {
+        alert("Toutes les informations sont obligatoires !");
+        return false;            // le formulaire n'est pas envoyé
+      }
+      document.write("<h2>Tes informations d'inscription sont:</h2>"
+        + "<p><b>Matricule :</b> " + mat + "</p>"
+        + "<p><b>Nom :</b> " + nom + "</p>"
+        + "<p><b>Adresse Personelle :</b> " + adr + "</p>"
+        + "<p><b>Adresse Electronique :</b> " + mail + "</p>"
+        + "<p><b>Diplôme :</b> " + dip + "</p>");
+      return false;
+    }
+  <\/script>
+</head>
+<body>
+  <h1 align="center">Formulaire d'inscription</h1>
+  <form onsubmit="return affiche()">
+    <fieldset>
+      <table>
+        <tr><td>Matricule</td><td><input type="text" id="matricule" placeholder="saisir ta matricule" required></td></tr>
+        <tr><td>Nom &amp; Prénom</td><td><input type="text" id="nom" placeholder="saisir ton nom et ton prénom" required></td></tr>
+        <tr><td>Adresse personelle</td><td><textarea id="adresse" placeholder="saisir ton adresse personelle" required></textarea></td></tr>
+        <tr><td>Adresse électronique</td><td><input type="email" id="mail" placeholder="saisir ton mail" required></td></tr>
+        <tr><td>Numéro de téléphone</td><td><input type="number" id="tel" placeholder="doit être défini sur 11 chiffres" required></td></tr>
+        <tr><td>Diplôme de licence en</td><td>
+          <select id="diplome" size="1">
+            <option>Systèmes Embarqués</option>
+            <option>TIC</option>
+            <option>Informatique et Mathématiques</option>
+          </select></td></tr>
+        <tr><td></td><td><input type="submit" value="Envoyer"> <input type="reset" value="Effacer"></td></tr>
+      </table>
+    </fieldset>
+  </form>
+</body>
+</html>
+<\!-- Le sujet compte 3 zones « texte » : matricule, nom, adresse (une textarea sur la capture).
+     reset = remettre les valeurs par défaut ; required = champ obligatoire. -->`},
+{t:"Examen 2021-22 : formulaire Connexion.html + script PHP en POST (gabarit complété)",c:`<\!-- Connexion.html : aucun style CSS -->
+<!doctype html>
+<html>
+<head><title>SE 3 - Prog. Web - Examen - Ex. 2</title></head>
+<body>
+  <h1 align="center">Formulaire de connexion</h1>
+  <form method="post" action="EX2_Examen_SE.php">
+    <fieldset>
+      Login <input type="text" name="login" placeholder="saisir ton login"><br>
+      Password <input type="password" name="password" placeholder="saisir ton password"><br>
+      <input type="submit" value="Connecter">
+      <input type="reset" value="Effacer">
+    </fieldset>
+  </form>
+</body>
+</html>
+
+<?php   // EX2_Examen_SE.php
+$login = $_POST['login'];
+$password = $_POST['password'];
+if (strlen($login) == 0 or strlen($password) == 0)
+    echo "Veuillez saisir un Login et/ou un Mot de Passe !" .
+         "<br> <a href='Connexion.html'>Formulaire de Connexion</a>";
+else {
+    if (is_numeric($login) == TRUE)
+        echo "Veuillez saisir un Login non totalement numérique !" .
+             "<br> <a href='Connexion.html'>Formulaire de Connexion</a>";
+    else {
+        $msg = "<b>Bienvenue </b> $login , Vous avez bien connecté à notre application.";
+        echo($msg);
+    }
+}
+?>`}];
+const block=a=>a.map((x,i)=>`<details${i<2?' open':''}><summary>${esc(x.t)}</summary><div class="cw"><button class="cp" type="button">Copier</button><pre><code>${esc(x.c)}</code></pre></div></details>`).join('');
+document.getElementById('codelist').innerHTML=block(EXA.concat(CODES));
+document.getElementById('jscodes').innerHTML=block(JSC);
+document.getElementById('imccodes').innerHTML=block(IMC);
+document.getElementById('htmlcodes').innerHTML=block(HTMLC);
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;
+ const t=b.nextElementSibling.textContent;
+ navigator.clipboard?.writeText(t).then(()=>{b.textContent='Copié';setTimeout(()=>b.textContent='Copier',1400)},()=>{b.textContent='Copie refusée'});});
+
+/* ---------- quiz ---------- */
+const Q=[
+["android","Quel fichier contient les chaînes de caractères réutilisables ?",["colors.xml","strings.xml","styles.xml","dimens.xml"],1,"res/values/strings.xml : centralise les textes (traduction, maintenance)."],
+["android","Où définit-on les menus ?",["res/layout/","res/menu/","res/values/","src/java/"],1,""],
+["android","Fonction du fichier AndroidManifest.xml ?",["Gérer la couleur du thème","Définir la structure du projet","Déclarer les activités et permissions","Stocker les données utilisateur"],2,"Carte d'identité : composants, point d'entrée (MAIN/LAUNCHER), permissions."],
+["android","Où sont stockées les ressources ?",["src/","res/","bin/","assets/"],1,""],
+["android","Sous-dossier des fichiers de mise en page ?",["res/layout/","res/drawable/","res/values/","res/menu/"],0,""],
+["android","Rôle de R.java / R.kt généré automatiquement ?",["Compiler les layouts XML","Créer une référence interne à toutes les ressources du projet","Gérer les permissions","Convertir les images en binaire"],1,"Chaque ressource y a un identifiant entier unique."],
+["android","colors.xml permet de :",["Définir les couleurs de l'application","Définir la taille des marges","Traduire les chaînes","Créer les layouts"],0,""],
+["android","dimens.xml contient :",["Les couleurs","Les dimensions réutilisables (marges, tailles de texte…)","Les textes","Les menus"],1,""],
+["android","Ressource la plus adaptée pour une icône personnalisée ?",["layout","drawable","menu","values"],1,"drawable (mipmap pour l'icône de lancement de l'application)."],
+["android","Comment accède-t-on à une ressource dans le code Kotlin ?",["Avec son nom directement","Avec R.type.nomRessource","Avec findViewById()","Avec getResourceByName()"],1,"findViewById récupère une vue, pas une ressource en général."],
+["android","Référencer une string dans un XML :",["@layout/…","@color/…","@string/…","@text/…"],2,""],
+["android","Utiliser une couleur de colors.xml dans un XML :",["@color/nom_couleur","@string/nom_couleur","#R.color.nom_couleur","R.color.nom_couleur"],0,"R.color.nom_couleur, c'est en Kotlin, pas en XML."],
+["android","Intérêt principal de strings.xml :",["Réduire la taille de l'APK","Faciliter la traduction et la maintenance","Améliorer les performances du layout","Rendre le code plus rapide"],1,""],
+["android","Ressource qui permet d'adapter la taille de la police selon la résolution :",["dimens.xml","colors.xml","strings.xml","styles.xml"],0,"Tailles en sp dans dimens.xml (et dossiers values-sw600dp… si besoin)."],
+["android","android:text=\"@string/app_name\" signifie :",["On crée un texte dans le code","On fait référence à la chaîne app_name de strings.xml","On définit la couleur du texte","On affiche le nom du package"],1,""],
+["android","Bonne pratique pour la gestion des textes :",["Les écrire dans les layouts","Les centraliser dans strings.xml","Les déclarer dans le code Kotlin","Un fichier texte externe"],1,""],
+["android","Qu'est-ce qu'une Activity ?",["Une classe de gestion des données locales","Une interface graphique représentant un écran","Un service en arrière-plan","Un fichier de configuration"],1,""],
+["android","Méthode appelée à la création de l'activité (1re fois) ?",["onStart()","onCreate()","onResume()","onPause()"],1,""],
+["android","Méthode appelée juste avant que l'activité devienne visible ?",["onPause()","onStop()","onStart()","onDestroy()"],2,""],
+["android","L'utilisateur quitte temporairement l'activité (appel entrant) :",["onPause()","onResume()","onStop()","onRestart()"],0,""],
+["android","La pile d'activités fonctionne en :",["FIFO","LIFO","Ordre alphabétique","Aléatoire"],1,"Dernier entré, premier sorti."],
+["android","Appui sur Retour :",["L'activité est mise en pause et reste en mémoire","L'activité est terminée et retirée de la pile","L'application redémarre","Rien"],1,"onPause → onStop → onDestroy."],
+["android","Sauvegarder l'état temporaire (contenu d'un champ, score) :",["onSaveInstanceState()","onPause()","onStop()","onDestroy()"],0,""],
+["android","Restaurer l'état sauvegardé après une rotation :",["onRestart()","onRestoreInstanceState()","onStart()","onResume()"],1,"Ou lire le Bundle savedInstanceState dans onCreate."],
+["android","Une View représente :",["Un bouton, une image ou tout élément visible","Un fichier XML de configuration","Une classe d'arrière-plan","Une ressource de texte"],0,""],
+["android","Récupérer une View définie dans un XML :",["getViewByName()","findViewById()","getElementById()","findByTag()"],1,"getElementById, c'est JavaScript."],
+["android","Modifier dynamiquement le texte d'un TextView :",["setText()","setName()","getText()","updateView()"],0,"En Kotlin : tv.text = \"…\" appelle setText()."],
+["android","Gérer le clic sur un bouton :",["ToastListener","OnClickListener","ViewHandler","ClickAdapter"],1,""],
+["android","Layout qui aligne ses éléments horizontalement ou verticalement :",["FrameLayout","LinearLayout","RelativeLayout","GridLayout"],1,""],
+["android","Dans un RelativeLayout, la position d'un élément est :",["Fixe","Définie par rapport à d'autres éléments","Toujours centrée","Automatique"],1,""],
+["android","Le ConstraintLayout permet :",["Placer les éléments de façon flexible avec des contraintes","Créer uniquement des grilles","Aligner tous les boutons à gauche","Gérer les événements"],0,""],
+["android","Dans un ConstraintLayout, une contrainte relie :",["Deux activités","Une View à une autre View ou à son parent","Deux fichiers XML","Une View à une ressource"],1,""],
+["android","Un Intent sert principalement à :",["Définir l'interface d'une activité","Envoyer un message entre composants Android","Sauvegarder les préférences","Charger les ressources"],1,""],
+["android","Lequel n'est PAS un type d'Intent ?",["Explicite","Implicite","Diffusé (Broadcast)","Persistant"],3,""],
+["android","Un Intent explicite est utilisé quand :",["On connaît la classe cible","On laisse Android choisir l'application","On envoie à plusieurs applications","On lance un service système"],0,""],
+["android","Quelle couche gère les pilotes du matériel (écran, caméra, Wi-Fi) ?",["Framework applicatif","Applications","Noyau Linux","Moteur d'exécution"],2,""],
+["android","Que représente R.string.app_name dans le code Kotlin ?",["Un texte","Un entier (identifiant) généré","Un fichier XML","Une activité"],1,""],
+["android","Où placer les chaînes en français ?",["res/layout-fr/strings.xml","res/strings-fr/","res/values-fr/strings.xml","res/values/fr.xml"],2,""],
+["android","Home puis retour dans l'appli :",["onPause, onStop, onDestroy, onCreate","onPause, onResume","onStop, onCreate, onStart","onPause, onStop, puis onRestart, onStart, onResume"],3,""],
+["android","Après une rotation, la variable score a disparu. Pourquoi ?",["Mémoire insuffisante","L'activité est recréée et le Bundle ne restaure pas les variables du code","Le XML n'avait pas d'id","onPause n'a pas été appelée"],1,"Le Bundle ne restaure que l'état des vues ayant un id."],
+["android","SQLite et WebKit se trouvent dans la couche :",["Noyau Linux","Bibliothèques","Framework","Applications"],1,""],
+["android","Le Gestionnaire d'activités (Activity Manager) appartient à :",["Bibliothèques","Moteur d'exécution","Framework applicatif","Noyau Linux"],2,""],
+["android","Depuis Android 5, ART compile le bytecode :",["À la volée (JIT) à chaque exécution","À l'installation (AOT) en code machine ELF","Sur le serveur Google","Jamais : il interprète le .java"],1,"Outil dex2oat ; Dalvik utilisait le JIT."],
+["android","Ordre de compilation pour Dalvik :",[".java → .dex → .class",".java → .class → .dex",".kt → .apk → .dex",".class → .java → .dex"],1,"Compilation puis outil dx."],
+["android","View.GONE par rapport à View.INVISIBLE :",["Identiques","GONE masque et libère la place, INVISIBLE masque en gardant la place","GONE détruit l'activité","INVISIBLE supprime la vue du XML"],1,""],
+["kotlin","Différence entre val et var :",["val modifiable, var constante","val non réaffectable, var modifiable","Aucune","val pour les nombres, var pour les chaînes"],1,""],
+["kotlin","for (i in 0 until 5) affiche :",["0 à 5","1 à 5","0 à 4","1 à 4"],2,"until exclut la borne ; 1..5 l'inclut."],
+["kotlin","Résultat de \"12a\".toIntOrNull() :",["12","0","null","NumberFormatException"],2,""],
+["kotlin","telephone ?: \"Non renseigné\" :",["Lève une exception si null","Renvoie \"Non renseigné\" si telephone est null","Force l'accès","Compare deux chaînes"],1,"Opérateur Elvis."],
+["kotlin","L'opérateur !! :",["Accès sûr","Négation double","Force l'accès et peut lever une NullPointerException","Valeur par défaut"],2,""],
+["kotlin","Équivalent Kotlin du void :",["Nothing","Unit","Null","Any"],1,""],
+["kotlin","Pour lire le texte d'un EditText etNom :",["etNom.text","etNom.text.toString()","etNom.getValue()","etNom.value"],1,"text est un Editable, il faut toString()."],
+["kotlin","Créer un objet Etudiant :",["new Etudiant(\"Amine\", 14.5)","Etudiant(\"Amine\", 14.5)","Etudiant.create(\"Amine\", 14.5)","object Etudiant(\"Amine\")"],1,"Pas de mot-clé new en Kotlin."],
+["kotlin","Avec ViewBinding, après inflate on écrit :",["setContentView(R.layout.activity_main)","setContentView(binding.root)","setContentView(binding)","binding.show()"],1,""],
+["web","prompt() renvoie :",["Un nombre","Une chaîne de caractères (ou null)","Un booléen","Rien"],1,""],
+["web","var a=\"5\", b=\"3\"; alert(a+b) affiche :",["8","53","NaN","Erreur"],1,"Concaténation : utiliser parseInt."],
+["web","Pour lire la saisie d'un <input id=\"n1\"> :",["document.getElementById('n1').innerHTML","document.getElementById('n1').value","document.n1","getElementById('n1').text"],1,"innerHTML sert pour p, div, h1…"],
+["web","Mettre un texte en rouge :",["el.color = 'red'","el.style.color = 'red'","el.css('red')","el.setColor('red')"],1,""],
+["web","Nombre de jours entre deux dates en millisecondes t1 et t2 :",["(t2-t1)/1000","(t2-t1)/(1000*60*60*24)","(t2-t1)/24","(t2-t1)*86400"],1,""],
+["web","Attribut d'un champ qu'on ne peut pas modifier mais qu'on remplit par script :",["disabled","readonly","hidden","static"],1,""],
+["iot","Un objet connecté, c'est :",["Objet + réseau","Objet + intelligence + réseau","Objet + cloud","Capteur + actionneur"],1,""],
+["iot","Un objet intelligent est forcément connecté.",["Vrai","Faux"],1,"Intelligent = objet + calcul ; la connexion est en plus."],
+["iot","Le M2M fait partie de l'IoT.",["Vrai","Faux"],0,"M2M ⊂ IoT ⊂ IoE."],
+["iot","Un capteur agit sur le monde physique.",["Vrai","Faux"],1,"Le capteur mesure ; c'est l'actionneur qui agit."],
+["iot","L'IoE inclut les personnes.",["Vrai","Faux"],0,"Objets, personnes, données, processus."],
+["iot","Rôles de la passerelle :",["Mesurer et agir","Connecter, convertir les protocoles, agréger, prétraiter","Stocker l'historique long terme","Remplacer le microcontrôleur"],1,""],
+["iot","Thermostat autonome, sans réseau :",["Objet intelligent","Objet connecté","IoT","IoE"],0,""],
+["iot","Deux machines qui échangent sans humain :",["IoE","M2M","Edge","D2C"],1,""],
+["iot","Architecture où l'objet parle directement au cloud sans passerelle :",["D2D","D2G","D2C","Edge-centric"],2,"Inconvénients : énergie, sécurité, grande échelle."],
+["iot","Inconvénient principal de D2G :",["Pas de traduction de protocole","Une panne de passerelle touche plusieurs objets","Trop de cloud","Latence nulle"],1,""],
+["iot","Edge computing :",["Traitement dans un datacenter lointain","Traitement près de la source des données","Un protocole radio","Un type de capteur"],1,""],
+["iot","Critère « disponibilité » :",["Volume de données","Comportement si la connexion tombe","Autonomie de la batterie","Nombre d'objets"],1,""],
+["web","Attribut HTML5 qui spécifie une expression régulière de validation :",["required","pattern","placeholder","check"],1,"","Examen 2025-26"],
+["web","Lier un fichier CSS externe :",["<css href=\"style.css\">","<stylesheet src=\"style.css\">","<link rel=\"stylesheet\" href=\"style.css\">","<script src=\"style.css\">"],2,"","Examen 2025-26"],
+["web","Élément HTML pour regrouper logiquement des champs :",["<group>","<div>","<fieldset>","<section>"],2,"Avec <legend> pour son titre.","Examen 2025-26"],
+["web","Sélecteur CSS pour tous les paragraphes :",["p[]","*p","p","#p"],2,"","Examen 2025-26"],
+["web","Attribut qui exige qu'un champ soit rempli :",["required","checked","name","force"],0,"","Examen 2025-26"],
+["web","Cibler un élément par son id en CSS :",["#monId",".monId","id:monId","@monId"],0,"Le point sert pour une classe.","Examen 2025-26"],
+["web","Sélectionner l'élément d'id 'contenu' en JavaScript :",["getElementByClass('contenu')","getElement('contenu')","document.query('contenu')","document.getElementById('contenu')"],3,"","Examen 2025-26"],
+["web","Utilité de l'id en JavaScript :",["Associer un style externe","Identifier un élément pour manipuler ses propriétés","Dupliquer l'élément","Supprimer un élément"],1,"","Examen 2025-26"],
+["web","Effet de document.getElementById(\"myDiv\").innerHTML = \"<h1>Hello</h1>\"; :",["Ajoute une balise h1 en texte","Affiche le code <h1>Hello</h1>","Affiche un titre « Hello » en grand","Ne fait rien"],2,"innerHTML interprète le HTML (textContent l'afficherait tel quel).","Examen 2025-26"],
+["web","Comportement de : if (\"0\") alert(\"ok\");",["Rien ne s'affiche","Affiche « ok »","Erreur","Alert vide"],1,"\"0\" est une chaîne non vide, donc vraie ; seule \"\" est fausse.","Examen 2025-26"],
+["android","Fichier de configuration qui déclare toutes les activités :",["AndroidManifest.xml","Activities.json","MainActivity.kt","build.gradle"],0,"","Examen 2025-26"],
+["android","Dossier des images classiques (PNG, JPG, GIF) et vectorielles :",["res/images","res/mipmap","res/drawable","res/layout"],2,"mipmap est réservé à l'icône de l'application.","Examen 2025-26"],
+["android","Fonction présente par défaut dans toute activité :",["onStart()","onRun()","onCreate()","main()"],2,"","Examen 2025-26"],
+["android","Associer un listener au clic d'un bouton via la méthode :",["setOnClickListener()","setOnClick()","setListener()","onClick"],0,"","Examen 2025-26"],
+["android","Parmi ces éléments, lesquels NE SONT PAS des ressources ?",["Les couleurs","Les layouts","Les plugins","Les intents","Les plugins et les intents"],4,"Question à plusieurs réponses : couleurs et layouts sont dans res/, pas les plugins ni les intents.","Examen 2025-26"],
+["android","Récupérer en Java le TextView d'id « MyTextView » :",["TextView t = findViewById(R.id.MyTextView);","TextView t = (TextView) findTextViewById(R.id.MyTextView);","TextView t = (TextView) findViewById(R.id.MyTextView);","a et c"],3,"Le cast (TextView) est la forme classique ; depuis l'API 26 findViewById est générique et le cast est facultatif. findTextViewById n'existe pas.","Examen 2021-22"],
+["android","Affirmations correctes sur la classe R :",["Générée et mise à jour automatiquement","Elle contient les identifiants des ressources","Chaque identifiant permet de référencer une ressource","Toutes ces réponses"],3,"R est générée par l'outil de build ; on ne la modifie jamais.","Examen 2021-22"],
+["web","Qui développe et met à jour la spécification HTML5 ?",["Microsoft","Google","World Wide Web Consortium (W3C)","Apple"],2,"","DS + Examen 2021-22"],
+["web","Lequel est un langage de script ?",["JavaScript","CSS","HTML"],0,"HTML structure, CSS met en forme.","DS 2021-22"],
+["web","Dans <a href=\"http://www.example.com\">lien</a>, href est :",["une balise","un attribut","une valeur"],1,"","DS 2021-22"],
+["web","Dans le même exemple, \"http://www.example.com\" est :",["une balise","un attribut","une valeur","un élément"],2,"L'élément, c'est l'ensemble <a …>…</a>.","DS 2021-22"],
+["web","Bouton qui remet les valeurs par défaut d'un formulaire :",["<input type=\"clear\">","<input type=\"reset\">","<input type=\"submit\">","<button onclick=\"reset\">"],1,"","DS + Examen 2021-22"],
+["web","Liste déroulante affichant une seule option à la fois :",["<select size=\"1\">","<list size=\"1\">","<option size=\"1\">","<input type=\"list\">"],0,"","DS 2021-22"],
+["web","En PHP, tester qu'une valeur est entièrement numérique :",["is_int()","is_numeric()","strlen()","isset()"],1,"is_numeric(\"123\") est vrai pour une chaîne de chiffres ; is_int non, car $_POST renvoie des chaînes.","Examen 2021-22"],
+["web","Le formulaire envoie ses données en POST au script PHP. On les lit avec :",["$_GET['login']","$_POST['login']","$POST['login']","request('login')"],1,"","Examen 2021-22"],
+["iot","Attributs d'un objet connecté :",["Capteurs, connectivité, processeur","Coût élevé","Absence de sécurité","Écran obligatoire"],0,"","Examen 2021-22"],
+["iot","Affirmation valide sur l'IdO :",["IdO = Internet des Objets et implémente l'interaction machine-machine","L'IdO exclut le M2M","L'IdO n'est qu'un réseau social","L'IdO ne concerne que l'interaction homme-machine"],0,"Le sujet acceptait aussi : croisement des web social, programmable, temps réel et sémantique.","Examen 2021-22"]
+];
+const KEY='rev-l3se-quiz-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const qf=document.getElementById('qf'),ql=document.getElementById('qlist'),qs=document.getElementById('qscore');
+let missOnly=false;
+const tagName={android:'Android',kotlin:'Kotlin',web:'Web / JS',iot:'IoT',exam:'Examen'};
+const render=()=>{
+ const f=qf.value;
+ const items=Q.map((q,i)=>({q,i})).filter(({q,i})=>(f==='all'||q[0]===f||(f==='exam'&&q[5]))&&(!missOnly||(st[i]!==undefined&&st[i]!==q[3])));
+ ql.innerHTML=items.length?items.map(({q,i},n)=>{const a=st[i];const done=a!==undefined;
+  return `<div class="q${done?' done':''}" data-i="${i}"><div class="tag">${n+1}. ${tagName[q[0]]}${q[5]?' · '+esc(q[5]):''}</div><div class="t">${esc(q[1])}</div>${q[2].map((o,j)=>`<button class="opt${done&&j===q[3]?' good':''}${done&&j===a&&a!==q[3]?' bad':''}" data-j="${j}">${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}<div class="exp">${done?(a===q[3]?'<b style="color:var(--ok)">Juste.</b> ':'<b style="color:var(--acc)">Faux.</b> Bonne réponse : '+String.fromCharCode(97+q[3])+'. '):''}${esc(q[4]||'')}</div></div>`}).join(''):'<div class="q">Aucune erreur à revoir dans ce thème.</div>';
+ const pool=Q.map((q,i)=>i).filter(i=>f==='all'||Q[i][0]===f||(f==='exam'&&Q[i][5]));
+ const ans=pool.filter(i=>st[i]!==undefined),ok=ans.filter(i=>st[i]===Q[i][3]);
+ qs.innerHTML=`${ok.length} / ${ans.length} <small>justes · ${pool.length-ans.length} restantes sur ${pool.length}</small>`;
+ document.getElementById('qmiss').textContent=missOnly?'Voir toutes les questions':'Revoir mes erreurs';
+};
+ql.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.closest('.q').dataset.i;if(st[i]!==undefined)return;st[i]=+b.dataset.j;save();render()});
+qf.addEventListener('change',render);
+document.getElementById('qmiss').addEventListener('click',()=>{missOnly=!missOnly;render()});
+document.getElementById('qreset').addEventListener('click',()=>{const f=qf.value;Q.forEach((q,i)=>{if(f==='all'||q[0]===f||(f==='exam'&&q[5]))delete st[i]});save();missOnly=false;render()});
+render();
+addEventListener('claude:export',e=>e.detail.setRows('#qlist',Q.map((q,i)=>({Thème:tagName[q[0]],Question:q[1],Options:q[2].join(' | '),Réponse:q[2][q[3]],Explication:q[4]||'',Ta_réponse:st[i]!==undefined?q[2][st[i]]:''}))));
+}
+</script>
+</body>
+</html>
